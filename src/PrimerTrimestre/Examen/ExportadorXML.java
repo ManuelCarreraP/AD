@@ -1,5 +1,4 @@
 package PrimerTrimestre.Examen;
-
 import javax.xml.stream.XMLOutputFactory;
 import javax.xml.stream.XMLStreamWriter;
 import java.io.FileWriter;

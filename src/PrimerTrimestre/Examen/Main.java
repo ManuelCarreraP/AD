@@ -1,8 +1,11 @@
 package PrimerTrimestre.Examen;
 
 import java.util.List;
+import java.nio.file.Files;
+import java.nio.file.Paths;
 
 public class Main {
+    /*
     public static void main(String[] args) {
 
         AnimaisDAO animaisDAO = new AnimaisDAO();
@@ -25,33 +28,81 @@ public class Main {
 
         System.out.println("\nProceso de actualización de táboa!");
 
-        System.out.println("NO SE ACCEDER AL FICHERO");
+        // Leer fichero mod.txt y filtrar animales
+        List<String> nombresMod = leerModTxt();
+        System.out.println("Animales a modificar desde mod.txt: " + nombresMod);
+
+        List<Animais> animalesFiltrados = animaisDAO.leerPorNomes(nombresMod);
+        System.out.println("Animales encontrados para modificar: " + animalesFiltrados.size());
 
         System.out.println("\nExportando copia de seguridade!");
-        Serializador.serializarAnimais(animais,"animais.dat");
+        Serializador.serializarAnimais(animalesFiltrados, "animais.dat");
+
         System.out.println("\nCopia de seguridade feita, modificando valores");
 
-        for (Animais i : animais){
-            i.setCantidade((i.getCantidade()*3));
+        // Triplicar solo los animales filtrados
+        for (Animais i : animalesFiltrados){
+            int nuevaCantidad = i.getCantidade() * 3;
+            System.out.println("Modificando " + i.getNome() + ": " + i.getCantidade() + " -> " + nuevaCantidad);
+            i.setCantidade(nuevaCantidad);
             animaisDAO.actualizar(i);
         }
 
-
         System.out.println("\nValores modificados");
-
-        for (Animais a : animais){
+        List<Animais> animaisActualizados = animaisDAO.leerTodo();
+        for (Animais a : animaisActualizados){
             System.out.println("Id: " + a.getId() + " - Nome: " + a.getNome() + " - Cantidade: " + a.getCantidade());
         }
 
         System.out.println("\nRestaurando valores");
 
-        Deserializador.deserializarAnimais("animais.dat");
+        // Deserializar y restaurar TODOS los animales del backup
+        List<Animais> animaisSerializados = Deserializador.deserializarAnimais("animais.dat");
 
-        System.out.println("Valor restaurado, xerando informe");
+        if (!animaisSerializados.isEmpty()) {
+            System.out.println("Restaurando " + animaisSerializados.size() + " animales...");
 
-        ExportadorXML.exportarAnimaisXML(animais, "animais.xml");
+            for (Animais animalOriginal : animaisSerializados) {
+                System.out.println("Animal a restaurar: " + animalOriginal.getNome() + " - Cantidad original: " + animalOriginal.getCantidade());
+
+                // Buscar el animal actual en la BD para obtener su ID actual
+                List<Animais> animalesActuales = animaisDAO.leerPorNomes(List.of(animalOriginal.getNome()));
+                if (!animalesActuales.isEmpty()) {
+                    Animais animalActual = animalesActuales.get(0);
+                    animalActual.setCantidade(animalOriginal.getCantidade());
+                    animaisDAO.actualizar(animalActual);
+                    System.out.println("Animal restaurado: " + animalActual.getNome() + " - Cantidade: " + animalActual.getCantidade());
+                } else {
+                    System.out.println("No se encontró el animal " + animalOriginal.getNome() + " en la base de datos");
+                }
+            }
+        } else {
+            System.out.println("No hay animales para restaurar");
+        }
+
+        System.out.println("Valores restaurados, xerando informe");
+
+        // Exportar a XML TODOS los animales restaurados
+        if (!animaisSerializados.isEmpty()) {
+            ExportadorXML.exportarAnimaisXML(animaisSerializados, "animais.xml");
+            System.out.println("Informe XML generado: animais.xml con " + animaisSerializados.size() + " animales");
+        } else {
+            System.out.println("No se pudo generar el informe XML - no hay datos");
+        }
 
         System.out.println("\nEXAMEN FINALIZADO!!");
 
     }
+
+    private static List<String> leerModTxt() {
+        try {
+            return Files.readAllLines(Paths.get("mod.txt"));
+        } catch (Exception e) {
+            System.err.println("Error al leer mod.txt: " + e.getMessage());
+            // Si no encuentra mod.txt, usar lista por defecto
+            return List.of("Tigre", "Lemur", "Hipopotamo");
+        }
+    }
+}
+*/
 }

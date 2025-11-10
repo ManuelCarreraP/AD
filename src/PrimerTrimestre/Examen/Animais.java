@@ -1,6 +1,10 @@
 package PrimerTrimestre.Examen;
 
-public class Animais {
+import java.io.Serializable;
+
+public class Animais implements Serializable {
+    private static final long serialVersionUID = 1L;
+
     private int id;
     private String  nome;
     private String especie;
@@ -29,6 +33,6 @@ public class Animais {
 
     @Override
     public String toString(){
-        return "Animal [id= " + id + ", nome= " + nome + "especie= " + especie + ", cantidade= " + cantidade + "]";
+        return "Animal [id= " + id + ", nome= " + nome + ", especie= " + especie + ", cantidade= " + cantidade + "]";
     }
 }
